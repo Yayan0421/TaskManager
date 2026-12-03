@@ -44,6 +44,7 @@
             <?php endforeach; ?>
         </tbody>
     </table>
+    <div class="mt-3"><?= $pager->links() ?></div>
 <?php else: ?>
     <div class="alert alert-info">
         No tasks yet. <a href="/tasks/create">Create your first task</a>.

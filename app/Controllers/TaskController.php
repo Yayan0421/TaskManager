@@ -18,7 +18,8 @@ class TaskController extends BaseController
         $data = [
             'tasks' => $this->taskModel
                 ->where('user_id', session()->get('user_id'))
-                ->orderBy('created_at', 'DESC')->findAll(),
+                ->orderBy('created_at', 'DESC')->paginate(3),
+            'pager' => $this->taskModel->pager,
             'title' => 'All Tasks',
         ];
         return view('tasks/index', $data);
@@ -54,7 +55,7 @@ class TaskController extends BaseController
             'title'       => $this->request->getPost('title'),
             'description' => $this->request->getPost('description'),
             'status'      => $this->request->getPost('status'),
-            'due_date'    => $this->request->getPost('due_date') ?: null,
+            'due_date'    => $this->request->getPost('due_date'),
             'user_id'     => session()->get('user_id'),
         ]);
         return redirect()->to('/tasks')->with('message', 'Task created successfully.');
@@ -90,7 +91,7 @@ class TaskController extends BaseController
             'title'       => $this->request->getPost('title'),
             'description' => $this->request->getPost('description'),
             'status'      => $this->request->getPost('status'),
-            'due_date'    => $this->request->getPost('due_date') ?: null,
+            'due_date'    => $this->request->getPost('due_date'),
         ]);
         return redirect()->to('/tasks')->with('message', 'Task updated successfully.');
     }

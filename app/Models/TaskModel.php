@@ -19,8 +19,9 @@ class TaskModel extends Model
     ];
  
     protected $validationRules = [
-        'title'  => 'required|min_length[3]|max_length[255]',
-        'status' => 'required|in_list[pending,in-progress,completed]',
+        'title'       => 'required|min_length[3]|max_length[255]',
+        'description' => 'permit_empty|max_length[1000]',
+        'status'      => 'required|in_list[pending,in-progress,completed]',
     ];
 }
 
