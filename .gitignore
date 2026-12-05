@@ -128,3 +128,7 @@ _modules/*
 # Postman
 .postman/
 postman/
+
+# User uploads (profile pictures)
+public/uploads/avatars/*
+composer.phar

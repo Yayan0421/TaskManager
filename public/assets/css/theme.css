@@ -1,0 +1,14 @@
+/* Light / Dark / System picker (partials/theme_toggle). Uses each page's tokens, with fallbacks. */
+.theme-btn {
+    width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line, #e5e7eb); background: var(--surface, #fff);
+    color: var(--ink, #1f2430); display: grid; place-items: center; font-size: 1.05rem;
+}
+.theme-btn:hover, .theme-btn:focus-visible { border-color: var(--brand, #f26b2a); color: var(--brand, #f26b2a); }
+.theme-icon-dark { display: none; }
+[data-theme="dark"] .theme-icon-light { display: none; }
+[data-theme="dark"] .theme-icon-dark { display: inline; }
+.theme-toggle .dropdown-item { display: flex; align-items: center; }
+.theme-toggle .theme-check { visibility: hidden; }
+.theme-toggle .dropdown-item.active { background: var(--peach, #fdf0ea); color: var(--brand, #f26b2a); }
+.theme-toggle .dropdown-item.active .theme-check { visibility: visible; }
+.theme-toggle .dropdown-menu { min-width: 160px; }

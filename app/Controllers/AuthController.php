@@ -19,7 +19,13 @@ class AuthController extends BaseController
             'password' => 'required|min_length[6]',
             'confirm'  => 'required|matches[password]',
         ];
-        if (! $this->validate($rules)) {
+        $messages = [
+            'name'     => ['required' => 'Please enter your name.', 'min_length' => 'Name must be at least 2 characters.'],
+            'email'    => ['required' => 'Please enter your email.', 'valid_email' => 'Please enter a valid email address.', 'is_unique' => 'An account with this email already exists.'],
+            'password' => ['required' => 'Please create a password.', 'min_length' => 'Password must be at least 6 characters.'],
+            'confirm'  => ['required' => 'Please confirm your password.', 'matches' => 'Passwords do not match.'],
+        ];
+        if (! $this->validate($rules, $messages)) {
             return redirect()->back()->withInput()
                 ->with('errors', $this->validator->getErrors());
         }
@@ -28,7 +34,7 @@ class AuthController extends BaseController
             'email'    => $this->request->getPost('email'),
             'password' => $this->request->getPost('password'),
         ]);
-        return redirect()->to('/login')->with('message', 'Registration successful. Please login.');
+        return redirect()->to('/login')->with('message', 'Account created! You can now log in with your email and password.');
     }
 
     public function login()
@@ -46,14 +52,17 @@ class AuthController extends BaseController
         session()->set([
             'user_id'   => $user['id'],
             'user_name' => $user['name'],
+            'user_avatar' => $user['avatar'] ?? null,
             'logged_in' => true,
         ]);
-        return redirect()->to('/tasks')->with('message', 'Welcome back, ' . $user['name'] . '!');
+        return redirect()->to('/dashboard')->with('message', 'Welcome back, ' . $user['name'] . '!');
     }
 
     public function logout()
     {
-        session()->destroy();
+        // Clear the login and issue a new session id (destroy() would also wipe the flash message)
+        session()->remove(['user_id', 'user_name', 'user_avatar', 'logged_in']);
+        session()->regenerate(true);
         return redirect()->to('/login')->with('message', 'Logged out.');
     }
 }

@@ -1,37 +1,11 @@
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('content') ?>
-<h2>Edit Task</h2>
-<form action="/tasks/update/<?= $task['id'] ?>" method="post">
-    <?= csrf_field() ?>
-    <div class="mb-3">
-        <label for="title" class="form-label">Title *</label>
-        <input type="text" name="title" id="title"
-            class="form-control" value="<?= old('title', $task['title']) ?>" required>
-    </div>
-    <div class="mb-3">
-        <label for="description" class="form-label">Description</label>
-        <textarea name="description" id="description"
-            class="form-control" rows="3"><?= old('description', $task['description']) ?></textarea>
-    </div>
-    <div class="row">
-        <div class="col-md-6 mb-3">
-            <label for="status" class="form-label">Status *</label>
-            <select name="status" id="status" class="form-select">
-                <?php foreach (['pending', 'in-progress', 'completed'] as $s): ?>
-                    <option value="<?= $s ?>"
-                        <?= old('status', $task['status']) === $s ? 'selected' : '' ?>>
-                        <?= ucfirst($s) ?></option>
-                <?php endforeach; ?>
-            </select>
-        </div>
-        <div class="col-md-6 mb-3">
-            <label for="due_date" class="form-label">Due Date</label>
-            <input type="date" name="due_date" id="due_date"
-                class="form-control" value="<?= old('due_date', $task['due_date']) ?>">
-        </div>
-    </div>
-    <button type="submit" class="btn btn-primary">Update Task</button>
-    <a href="/tasks" class="btn btn-secondary">Cancel</a>
-</form>
+<div style="max-width:760px" class="mx-auto">
+    <a href="/tasks/show/<?= $task['id'] ?>" class="text-decoration-none small fw-medium"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to task</a>
+    <h1 class="page-title mt-2 mb-1">Edit task</h1>
+    <p class="text-muted-2 mb-4">Update the details below.</p>
+
+    <?= view('tasks/_form', ['task' => $task, 'action' => '/tasks/update/' . $task['id'], 'submit' => 'Save changes']) ?>
+</div>
 <?= $this->endSection() ?>
